@@ -1,0 +1,35 @@
+# Adaptive Data Pipeline Optimizer — optimization policies
+# All keys have sensible defaults; override as needed per environment.
+
+scheduling:
+  algorithm: priority_deadline
+  max_concurrent_tasks: 4
+  time_slot_seconds: 60
+
+spike_detection:
+  baseline_window_tasks: 5
+  spike_threshold_multiplier: 1.5
+  severity_thresholds:
+    low: 1.5
+    medium: 2.0
+    high: 3.0
+
+sla:
+  default_slack_buffer_pct: 10.0
+  violation_thresholds:
+    minor: 10.0
+    major: 25.0
+
+resource:
+  default_cpu_cores: 2
+  default_memory_gb: 4.0
+  max_cpu_cores: 32
+  max_memory_gb: 128.0
+  efficiency_threshold: 0.6
+  target_throughput_mbps_per_core: 5.0
+
+optimization:
+  bottleneck_efficiency_threshold: 0.6
+  bottleneck_min_volume_mb: 100.0
+  parallelization_speedup_factor: 0.60
+  scale_up_speedup_factor: 0.40
